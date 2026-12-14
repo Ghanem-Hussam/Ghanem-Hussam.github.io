@@ -364,3 +364,4 @@ footer { font-size: .82rem; }
 #navbar .lang-switch .nav-link { text-transform: uppercase; }
 .post-title::first-letter { text-transform: uppercase; }
 #navbar #light-toggle, #navbar #light-toggle i, #navbar .toggle-container button { color: #fff !important; background: transparent; border: 0; }
+#navbar #light-toggle i, #navbar #light-toggle svg { filter: brightness(0) invert(1); }
