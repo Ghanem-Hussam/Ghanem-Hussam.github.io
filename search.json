@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- assign first = true -%}
+{%- for p in site.pages -%}{%- if p.search != false and p.title and p.lang -%}
+{%- unless first %},{% endunless %}{% assign first = false %}
+{"t": {{ p.search_title | default: p.title | jsonify }}, "u": {{ p.url | jsonify }}, "l": {{ p.lang | jsonify }}, "k": "page", "x": {{ p.content | strip_html | strip_newlines | truncate: 2500 | jsonify }}}
+{%- endif -%}{%- endfor -%}
+{%- for p in site.projects -%}
+,{"t": {{ p.title | jsonify }}, "u": {{ p.url | jsonify }}, "l": {{ p.lang | default: 'en' | jsonify }}, "k": "project", "x": {{ p.description | append: ' ' | append: p.content | strip_html | strip_newlines | truncate: 2500 | jsonify }}}
+{%- endfor -%}
+{%- for n in site.news -%}
+,{"t": {{ n.content | strip_html | strip_newlines | truncate: 110 | jsonify }}, "u": {% if n.lang == 'fr' %}"/fr/#actualites"{% else %}"/#news"{% endif %}, "l": {{ n.lang | jsonify }}, "k": "news", "x": {{ n.content | strip_html | strip_newlines | jsonify }}}
+{%- endfor -%}
+{%- for p in site.data.pubs -%}
+,{"t": {{ p.title | jsonify }}, "u": "{{ p.hal }}", "l": "*", "k": "pub", "x": {{ p.authors | strip_html | append: ' ' | append: p.venue | append: ' ' | append: p.year | jsonify }}}
+{%- endfor -%}
+]

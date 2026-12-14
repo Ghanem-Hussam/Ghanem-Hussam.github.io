@@ -1,0 +1,20 @@
+{% comment %} News list: date | text. Params: limit (number). Filters by page language. {% endcomment %}
+{% assign news_lang = page.lang | default: 'en' %}
+{% assign news_items = site.news | where: 'lang', news_lang | reverse %}
+{% assign news_limit = include.limit | default: 100 %}
+{% assign months_fr = 'janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc.' | split: ',' %}
+<ul class="news-list">
+  {% for item in news_items limit: news_limit %}
+    <li class="reveal">
+      <span class="news-date">
+        {%- if news_lang == 'fr' -%}
+          {%- assign m = item.date | date: '%-m' | minus: 1 -%}
+          {{ months_fr[m] }} {{ item.date | date: '%Y' }}
+        {%- else -%}
+          {{ item.date | date: '%b %Y' }}
+        {%- endif -%}
+      </span>
+      <span class="news-text">{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</span>
+    </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,96 @@
+cv:
+  name: Hussam Ghanem
+  label: PhD student in Artificial Intelligence
+  location: Dijon, France
+  image: ""
+  summary: LLM-based multi-agent conversational assistants, long-term memory, emotion, knowledge graphs.
+
+  social_networks:
+    - network: GitHub
+      username: Ghanem-Hussam
+    - network: LinkedIn
+      username: hussam-ghanem-8783b1129
+
+  sections:
+    Education:
+      - institution: Université Bourgogne Europe, ICB laboratory
+        location: Dijon, France
+        area: Computer science (artificial intelligence)
+        studyType: PhD
+        start_date: 2025-04
+        end_date: present
+        highlights:
+          - "LAMAE joint laboratory (ICB × DAVI The Humanizers): multimodal, autonomous and empathetic conversational agents."
+          - "Supervisors: Christophe Cruz, Hocine Cherifi."
+      - institution: Université de Strasbourg
+        location: Strasbourg, France
+        area: Data science and complex systems
+        studyType: Master 1 and 2
+        start_date: 2018-09
+        end_date: 2020-08
+      - institution: Damascus University
+        location: Damascus, Syria
+        area: Software engineering and information systems
+        studyType: Bachelor
+        start_date: 2010-09
+        end_date: 2015-06
+
+    Experience:
+      - company: ICB laboratory & DAVI The Humanizers
+        position: R&D engineer in NLP and deep learning
+        location: Dijon, France
+        start_date: 2022-09
+        end_date: 2025-03
+        highlights:
+          - "Knowledge representation, generative AI: graph-to-text and text-to-graph generation."
+          - "Six papers in national and international conferences; participation in the TextMine'25 challenge (EGC 2025)."
+      - company: GATE laboratory, ENS de Lyon
+        position: Machine learning and NLP engineer
+        location: Lyon, France
+        start_date: 2021-08
+        end_date: 2022-08
+        highlights:
+          - "Research projects in economics on social networks and democracy: state of the art, NLP and deep learning methods, web scraping."
+      - company: LIRIS laboratory, INSA Lyon
+        position: Data science intern
+        location: Lyon, France
+        start_date: 2020-02
+        end_date: 2020-07
+        highlights:
+          - "Geographic information extraction from texts with word embeddings and deep learning (LabEx IMU)."
+      - company: ICUBE, Université de Strasbourg
+        position: Text analysis intern
+        location: Strasbourg, France
+        start_date: 2019-02
+        end_date: 2019-05
+        highlights:
+          - "Author name extraction from educational resources for an educational platform (LDE)."
+
+    Teaching:
+      - company: IUT de Dijon, Université Bourgogne Europe
+        position: Teaching (tutorials and practical sessions)
+        location: Dijon, France
+        highlights:
+          - "Tutorials (TD) and practical sessions (TP) for L1, L2 and L3 students."
+
+    Skills:
+      - name: Programming
+        keywords: "Python, R, Java, C++, C#, JavaScript"
+      - name: Machine learning
+        keywords: "PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face Transformers"
+      - name: Generative AI
+        keywords: "LLMs, RAG, GraphRAG, multi-agent systems (CrewAI, AutoGen), prompt engineering"
+      - name: Knowledge representation
+        keywords: "Knowledge graphs, ontologies, Neo4j, Protégé"
+
+    Languages:
+      - name: Arabic
+        summary: "Native"
+      - name: French
+        summary: "Fluent"
+      - name: English
+        summary: "Fluent"
+
+    Interests:
+      - name: Outside research
+        keywords: "Oud and singing (vocal ensemble), billiards, chess, philosophy and history"

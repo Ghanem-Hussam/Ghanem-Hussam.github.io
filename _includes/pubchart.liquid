@@ -1,0 +1,30 @@
+{% comment %} Stacked bar chart of publications per year (from _data/pubs.json). {% endcomment %}
+{% assign L = page.lang | default: 'en' %}
+{% assign years = '2023,2024,2025,2026' | split: ',' %}
+{% assign types = 'journal,intconf,natconf,preprint' | split: ',' %}
+{% assign maxn = 0 %}
+{% for y in years %}{% assign yi = y | plus: 0 %}{% assign n = site.data.pubs | where: 'year', yi | size %}{% if n > maxn %}{% assign maxn = n %}{% endif %}{% endfor %}
+<div class="ychart" role="img" aria-label="{% if L == 'fr' %}Publications par année{% else %}Publications per year{% endif %}">
+  {% for y in years %}
+    {% assign yi = y | plus: 0 %}
+    {% assign ys = site.data.pubs | where: 'year', yi %}
+    {% assign n = ys | size %}
+    {% assign h = n | times: 100.0 | divided_by: maxn | round %}
+    <a href="#y{{ y }}" title="{{ y }} : {{ n }} publications">
+      <span class="n">{{ n }}</span>
+      <span class="bar" data-h="{{ h }}%">
+        {% for t in types %}
+          {% assign c = ys | where: 'type', t | size %}
+          {% if c > 0 %}{% assign sh = c | times: 100.0 | divided_by: n %}<span class="seg {{ t }}" style="height: {{ sh }}%"></span>{% endif %}
+        {% endfor %}
+      </span>
+    </a>
+  {% endfor %}
+</div>
+<div class="ylabels">{% for y in years %}<span>{{ y }}</span>{% endfor %}</div>
+<div class="legend">
+  <span><i style="background:#2f8a5f"></i>{% if L == 'fr' %}Revues{% else %}Journals{% endif %}</span>
+  <span><i style="background:var(--brand-2)"></i>{% if L == 'fr' %}Conférences internationales{% else %}International conferences{% endif %}</span>
+  <span><i style="background:#8c80e6"></i>{% if L == 'fr' %}Conférences nationales{% else %}National conferences{% endif %}</span>
+  <span><i style="background:#b4b8c6"></i>{% if L == 'fr' %}Prépublications{% else %}Preprints{% endif %}</span>
+</div>
